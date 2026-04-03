@@ -1,0 +1,232 @@
+/* =====================
+   RESET & BASE
+   ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream:    #f5f0e8;
+  --terra:    #8b5e3c;
+  --terra-dk: #5c3d26;
+  --sand:     #c9b99a;
+  --ink:      #1a1612;
+  --mist:     #7a6e65;
+  --white:    #ffffff;
+  --border:   #e2d9ce;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================
+   NAV
+   ===================== */
+nav {
+  padding: 1.1rem 2rem;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--terra-dk);
+  letter-spacing: 0.04em;
+}
+
+/* =====================
+   MAIN
+   ===================== */
+main {
+  flex: 1;
+  max-width: 680px;
+  width: 100%;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* =====================
+   FORM SECTION
+   ===================== */
+.form-section h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: var(--mist);
+  font-size: 0.95rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+input[type="text"],
+textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sand);
+  border-radius: 2px;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--sand);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-left-color: var(--terra);
+  border-color: var(--terra);
+  border-left-width: 4px;
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background-color: var(--terra);
+  border: none;
+  border-radius: 2px;
+  padding: 0.8rem 2rem;
+  cursor: pointer;
+  transition: background-color 0.22s, transform 0.18s;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--terra-dk);
+  transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================
+   RESULTADO
+   ===================== */
+.resultado-section {
+  display: none;
+  animation: fadeUp 0.5s ease both;
+}
+
+.resultado-section.visivel {
+  display: block;
+}
+
+.resultado-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--terra);
+  border-radius: 3px;
+  padding: 2rem;
+}
+
+.resultado-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 0.75rem;
+}
+
+#renderizador-titulo {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+#renderizador-conteudo {
+  color: var(--mist);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.resultado-id {
+  font-size: 0.75rem;
+  color: var(--sand);
+  letter-spacing: 0.06em;
+}
+
+/* =====================
+   FOOTER
+   ===================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+  color: var(--sand);
+  font-weight: 300;
+  border-top: 1px solid var(--border);
+}
+
+/* =====================
+   ANIMATION
+   ===================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

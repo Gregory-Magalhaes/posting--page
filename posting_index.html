@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posting Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <span class="nav-brand">PostMe</span>
+  </nav>
+
+  <main>
+    <section class="form-section">
+      <h1>Criar post</h1>
+      <p class="subtitle">Escreva algo e compartilhe com o mundo.</p>
+
+      <form id="post-form">
+        <div class="field">
+          <label for="titulo">Título</label>
+          <input id="titulo" type="text" placeholder="Dê um título ao seu post" required />
+        </div>
+        <div class="field">
+          <label for="conteudo">Conteúdo</label>
+          <textarea id="conteudo" placeholder="O que você está pensando?" rows="5" required></textarea>
+        </div>
+        <button type="submit" id="btn-postar">Publicar post</button>
+      </form>
+    </section>
+
+    <section class="resultado-section" id="resultado-section">
+      <div class="resultado-card">
+        <span class="resultado-tag">Post publicado</span>
+        <h2 id="renderizador-titulo"></h2>
+        <p id="renderizador-conteudo"></p>
+        <span class="resultado-id"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito com JavaScript &amp; JSONPlaceholder</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
